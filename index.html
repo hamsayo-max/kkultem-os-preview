@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<title>꿀템발견소 통합 OS · 미팅 시연 프리뷰</title>
+<style>
+  :root{
+    --bg:#0a0c11; --panel:#12151d; --panel2:#171b25; --line:#242a38; --line2:#2f3648;
+    --txt:#e9edf6; --mut:#9aa4b8; --dim:#6f7a8f;
+    --honey:#f5b73d; --honey2:#ffd166; --honey-dark:#231703;
+    --ok:#3ddc97; --warn:#ffb020; --block:#ff5d5d; --info:#63a8ff;
+    --rbn:#8fa4ff;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1100px 520px at 12% -8%, rgba(245,183,61,.13), transparent 62%),
+      radial-gradient(900px 480px at 92% 4%, rgba(99,168,255,.10), transparent 60%),
+      var(--bg);
+    color:var(--txt);
+    font-family:"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-size:14px; line-height:1.55; -webkit-text-size-adjust:100%;
+    word-break:keep-all; overflow-wrap:anywhere;
+  }
+  .banner{
+    position:sticky; top:0; z-index:60; height:36px; display:flex; align-items:center; gap:10px;
+    padding:0 14px; font-size:12.5px; font-weight:700; letter-spacing:-.01em;
+    background:linear-gradient(90deg,#3b2a06,#6a4608 55%,#3b2a06);
+    color:#ffe6ac; border-bottom:1px solid rgba(255,209,102,.35);
+    box-shadow:0 6px 18px rgba(0,0,0,.35);
+  }
+  .banner .dot{width:7px;height:7px;border-radius:50%;background:var(--honey2);box-shadow:0 0 0 3px rgba(255,209,102,.18);flex:none}
+  .banner .txt{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .banner .meta{margin-left:auto; font-weight:600; color:#e8c67f; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .wrap{max-width:1220px;margin:0 auto;padding:0 16px}
+  header.hero{padding:18px 0 4px}
+  .hero-top{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+  .logo{
+    width:42px;height:42px;border-radius:13px;flex:none;
+    background:linear-gradient(145deg,#f7c45a,#e79c14); color:#2a1b02;
+    display:grid;place-items:center;font-size:21px;font-weight:900;
+    box-shadow:0 8px 22px rgba(245,183,61,.28);
+  }
+  h1{font-size:clamp(19px,4.4vw,27px); margin:0; letter-spacing:-.025em; line-height:1.25}
+  .hero-sub{margin:3px 0 0; color:var(--mut); font-size:12.5px}
+  .hero-badges{margin-left:auto; display:flex; gap:6px; flex-wrap:wrap}
+  .kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(148px,1fr)); gap:10px; margin:14px 0 4px}
+  .kpi{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:11px 13px}
+  .kpi .k{font-size:11.5px; color:var(--dim); font-weight:700; letter-spacing:.02em}
+  .kpi .v{font-size:19px; font-weight:800; color:var(--honey2); letter-spacing:-.02em; margin-top:1px}
+  .kpi .s{font-size:11px; color:var(--mut); margin-top:1px}
+  nav.tabs{
+    position:sticky; top:36px; z-index:50; display:flex; gap:8px; flex-wrap:nowrap; overflow-x:auto;
+    padding:9px 0; margin:6px 0 2px;
+    background:linear-gradient(180deg,rgba(10,12,17,.97),rgba(10,12,17,.86));
+    backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.tabs::-webkit-scrollbar{height:0}
+  .tab{
+    flex:none; display:inline-flex; align-items:center; gap:8px;
+    border:1px solid var(--line2); background:var(--panel); color:var(--mut);
+    border-radius:999px; padding:9px 15px; font:inherit; font-size:13px; font-weight:700;
+    cursor:pointer; white-space:nowrap; transition:.15s;
+  }
+  .tab span{font-size:11px; font-weight:600; color:var(--dim); font-family:ui-monospace,Menlo,Consolas,monospace}
+  .tab:hover{border-color:var(--honey); color:var(--txt)}
+  .tab[aria-selected="true"]{
+    background:linear-gradient(145deg,var(--honey2),var(--honey)); color:var(--honey-dark);
+    border-color:transparent; box-shadow:0 8px 20px rgba(245,183,61,.22);
+  }
+  .tab[aria-selected="true"] span{color:#5a3d05}
+  main{padding:14px 0 40px}
+  .panel{display:none}
+  .panel.active{display:block; animation:fade .18s ease-out}
+  @keyframes fade{from{opacity:.35; transform:translateY(3px)} to{opacity:1; transform:none}}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:15px}
+  .card + .card{margin-top:12px}
+  h2{font-size:14.5px; margin:0 0 10px; letter-spacing:-.01em; display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  h3{font-size:13px; margin:16px 0 8px; color:#cfd7e7; letter-spacing:-.01em}
+  .grid-2{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px}
+  @media (max-width:880px){ .grid-2{grid-template-columns:1fr} }
+  label.field{display:block; margin:10px 0 0; font-size:12px; color:var(--mut); font-weight:700}
+  label.field .help{font-weight:500; color:var(--dim); font-size:11px; margin-left:4px}
+  input[type=text], input[type=date], select{
+    width:100%; margin-top:5px; background:#0c0f15; color:var(--txt);
+    border:1px solid var(--line2); border-radius:10px; padding:10px 11px; font:inherit; font-size:13px;
+  }
+  input:focus, select:focus, button:focus-visible{outline:2px solid var(--honey); outline-offset:1px}
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  fieldset.ch{ border:1px solid var(--line); border-radius:12px; padding:9px 11px 11px; margin:12px 0 0 }
+  fieldset.ch legend{font-size:11.5px; color:var(--dim); font-weight:700; padding:0 5px}
+  .chbox{display:inline-flex; align-items:center; gap:6px; margin:6px 12px 0 0; font-size:12.5px; color:#cfd7e7}
+  .chbox input{accent-color:var(--honey)}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    border:1px solid var(--line2); background:var(--panel2); color:var(--txt);
+    border-radius:11px; padding:10px 14px; font:inherit; font-size:13px; font-weight:700; cursor:pointer;
+    transition:.15s;
+  }
+  .btn:hover{border-color:var(--honey); transform:translateY(-1px)}
+  .btn.primary{background:linear-gradient(145deg,var(--honey2),var(--honey)); color:var(--honey-dark); border-color:transparent; box-shadow:0 8px 20px rgba(245,183,61,.2)}
+  .btn.primary:hover{box-shadow:0 10px 24px rgba(245,183,61,.3)}
+  .btn:disabled{opacity:.45; cursor:not-allowed; transform:none; box-shadow:none}
+  .btn.blocked{background:#2a1518; border-color:#5a2a2f; color:#ffb3b3}
+  .btn.sm{padding:5px 9px; font-size:11.5px; border-radius:9px}
+  .actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; align-items:center}
+  .hint{font-size:11.8px; color:var(--dim); margin:9px 0 0; font-weight:600}
+  .hint b{color:#e8c67f; font-weight:700}
+  .tag,.chip{
+    display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:700;
+    padding:2.5px 8px; border-radius:999px; border:1px solid var(--line2); color:var(--mut);
+    background:#0e1219; white-space:nowrap;
+  }
+  .tag.ok,.chip.ok{border-color:rgba(61,220,151,.4); color:#8ef0c4; background:rgba(61,220,151,.09)}
+  .tag.warn,.chip.warn{border-color:rgba(255,176,32,.42); color:#ffd08a; background:rgba(255,176,32,.1)}
+  .tag.block,.chip.block{border-color:rgba(255,93,93,.45); color:#ffb0b0; background:rgba(255,93,93,.1)}
+  .tag.info,.chip.info{border-color:rgba(99,168,255,.42); color:#a9cdff; background:rgba(99,168,255,.1)}
+  .tag.honey{border-color:rgba(245,183,61,.45); color:#ffdc97; background:rgba(245,183,61,.1)}
+  .bench-list{display:grid; gap:8px}
+  .bench{
+    border:1px solid var(--line2); border-radius:12px; padding:11px 12px; cursor:pointer;
+    background:#0e1219; transition:.15s; position:relative;
+  }
+  .bench:hover{border-color:var(--honey); background:#12161f}
+  .bench.sel{border-color:var(--honey); background:rgba(245,183,61,.07); box-shadow:inset 0 0 0 1px rgba(245,183,61,.3)}
+  .bench .row{display:flex; align-items:center; gap:9px}
+  .rank{width:21px;height:21px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:800;background:#1c2230;color:var(--mut);flex:none}
+  .bench.sel .rank{background:var(--honey);color:#2a1b02}
+  .bench .name{font-weight:800; font-size:13px; letter-spacing:-.01em}
+  .bench .score{margin-left:auto; font-weight:900; color:var(--honey2); font-size:13px; font-variant-numeric:tabular-nums}
+  .bar{height:4px; border-radius:4px; background:#1b2130; margin:7px 0 0; overflow:hidden}
+  .bar > i{display:block; height:100%; border-radius:4px; background:linear-gradient(90deg,var(--honey),var(--honey2))}
+  .bench .why{font-size:11.8px; color:var(--mut); margin:7px 0 0}
+  .bench .why b{color:#d7e0ef}
+  .bench .pick{display:none; margin-top:9px}
+  .bench.sel .pick{display:block}
+  .runlog{display:grid; gap:6px; font-size:12.5px}
+  .runlog .line{display:flex; align-items:center; gap:8px; color:var(--mut); opacity:0; transform:translateY(3px); transition:.25s}
+  .runlog .line.on{opacity:1; transform:none}
+  .runlog .line .ic{width:16px; height:16px; border-radius:50%; display:grid; place-items:center; font-size:10px; background:#1c2230; color:var(--mut); flex:none}
+  .runlog .line.on .ic{background:rgba(61,220,151,.16); color:#8ef0c4}
+  .runlog .line b{color:var(--txt); font-weight:700}
+  .runlog .line .ok-badge{margin-left:auto; font-size:10.5px; color:#6f7a8f; font-weight:700}
+  .chips{display:flex; gap:6px; flex-wrap:wrap}
+  .chips .chip{cursor:pointer; user-select:none}
+  .chips .chip[aria-pressed="true"]{border-color:var(--honey); color:var(--honey2); background:rgba(245,183,61,.1)}
+  .draft{
+    white-space:pre-wrap; font-family:ui-monospace,Menlo,Consolas,"Courier New",monospace;
+    font-size:12.2px; line-height:1.62; background:#0a0d13; border:1px solid var(--line);
+    border-radius:12px; padding:13px; margin:10px 0 0; max-height:400px; overflow:auto;
+    color:#dbe3f1;
+  }
+  .draft-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .draft-head .meta{font-size:11.5px; color:var(--dim); font-weight:600}
+  .check-summary{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:4px 0 10px}
+  .verdict{font-size:12.5px; font-weight:800; padding:6px 11px; border-radius:10px; border:1px solid var(--line2)}
+  .verdict.pass{border-color:rgba(61,220,151,.45); color:#8ef0c4; background:rgba(61,220,151,.08)}
+  .verdict.block{border-color:rgba(255,93,93,.5); color:#ffb0b0; background:rgba(255,93,93,.09)}
+  .tablewrap{overflow-x:auto; border:1px solid var(--line); border-radius:12px}
+  table{width:100%; border-collapse:collapse; font-size:12.4px; min-width:640px}
+  th{ text-align:left; font-size:11px; color:var(--dim); font-weight:800; letter-spacing:.03em; text-transform:uppercase;
+      padding:9px 10px; border-bottom:1px solid var(--line); background:#0e1219; white-space:nowrap }
+  td{padding:9px 10px; border-bottom:1px solid rgba(36,42,56,.7); vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  td .code{font-family:ui-monospace,Menlo,Consolas,monospace; font-size:11.5px; color:#c9d4e8; white-space:nowrap}
+  td .law{color:var(--dim); font-size:11.2px}
+  .board-toolbar{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 10px}
+  .board-toolbar .hint{margin:0}
+  .board{
+    display:grid; grid-template-columns:repeat(7, minmax(162px,1fr)); gap:9px;
+    overflow-x:auto; padding:2px 2px 12px; scroll-snap-type:x proximity;
+  }
+  @media (max-width:700px){
+    .board{grid-template-columns:repeat(7, 80vw); scroll-snap-type:x mandatory; gap:10px}
+    .col{scroll-snap-align:center}
+  }
+  .board::-webkit-scrollbar{height:7px}
+  .board::-webkit-scrollbar-thumb{background:#2a3243; border-radius:6px}
+  .col{background:#0d1016; border:1px solid var(--line); border-radius:14px; padding:8px; min-height:180px}
+  .col.over{border-color:var(--honey); background:rgba(245,183,61,.05)}
+  .col-head{display:flex; align-items:center; gap:6px; margin-bottom:8px; padding:0 2px}
+  .col-head .st{font-size:11px; font-weight:900; letter-spacing:.02em; color:var(--honey2); font-family:ui-monospace,Menlo,Consolas,monospace}
+  .col-head .nm{font-size:11.5px; font-weight:700; color:#c6d0e2}
+  .col-head .cnt{margin-left:auto; font-size:10.5px; font-weight:800; color:var(--dim); background:#181d28; border-radius:999px; padding:1px 7px}
+  .kcard{
+    background:var(--panel2); border:1px solid var(--line2); border-left:3px solid var(--honey);
+    border-radius:11px; padding:9px 10px; margin-bottom:7px; cursor:grab; transition:.15s;
+  }
+  .kcard:hover{border-color:#3b4457; border-left-color:var(--honey2)}
+  .kcard.rbn{border-left-color:var(--rbn)}
+  .kcard.blocked{border-left-color:var(--block); background:#1c1216}
+  .kcard.metric{border-left-color:var(--ok); cursor:default}
+  .kcard.shake{animation:shake .38s}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+  .kcard .ep{font-size:10.5px; font-weight:900; color:var(--dim); letter-spacing:.06em}
+  .kcard .tt{font-size:12.1px; font-weight:800; letter-spacing:-.015em; margin:1px 0 4px; line-height:1.35}
+  .kcard .ln{font-size:10.9px; color:var(--mut); line-height:1.45}
+  .kcard .ln + .ln{margin-top:2px}
+  .kcard .tg{display:flex; gap:4px; flex-wrap:wrap; margin-top:6px}
+  .kcard .tg .tag{font-size:10px; padding:1.5px 6px}
+  .kcard .mv{display:flex; gap:4px; margin-top:7px; opacity:.75}
+  .kcard:hover .mv{opacity:1}
+  .mv button{
+    border:1px solid var(--line2); background:#0f131b; color:var(--mut); border-radius:7px;
+    font:inherit; font-size:11px; font-weight:800; padding:2px 7px; cursor:pointer;
+  }
+  .mv button:hover{color:var(--honey2); border-color:var(--honey)}
+  .guard{
+    margin-top:10px; font-size:11.5px; color:#ffcf8a; background:rgba(255,176,32,.07);
+    border:1px solid rgba(255,176,32,.3); border-radius:10px; padding:8px 10px;
+  }
+  .toast{
+    position:fixed; left:50%; bottom:22px; transform:translate(-50%,14px); z-index:100;
+    background:#1b2130; border:1px solid var(--honey); color:var(--txt);
+    padding:11px 16px; border-radius:12px; font-size:12.5px; font-weight:700; max-width:calc(100vw - 32px);
+    box-shadow:0 16px 40px rgba(0,0,0,.55); opacity:0; pointer-events:none; transition:.22s;
+  }
+  .toast.on{opacity:1; transform:translate(-50%,0)}
+  footer{border-top:1px solid var(--line); padding:16px 0 34px; color:var(--dim); font-size:11.6px}
+  footer b{color:#cfd7e7}
+  footer .frow{display:flex; gap:14px; flex-wrap:wrap; margin-top:5px}
+  details.more{margin-top:10px; border:1px solid var(--line); border-radius:12px; padding:10px 12px; background:#0e1219}
+  details.more summary{cursor:pointer; font-size:12.2px; font-weight:700; color:#cfd7e7}
+  details.more .body{margin-top:8px; font-size:12px; color:var(--mut)}
+  ul.tight{margin:6px 0 0; padding-left:18px; font-size:12.2px; color:var(--mut)}
+  ul.tight li{margin:3px 0}
+  ul.tight b{color:#dbe3f1}
+  .muted{color:var(--dim)}
+  .empty{color:var(--dim); font-size:12.5px; margin:6px 0}
+  .sec-note{font-size:11.5px; color:var(--dim); margin:0 0 10px}
+  @media (max-width:640px){
+    .banner .meta{display:none}
+    .hero-badges{margin-left:0; width:100%}
+    .card{padding:13px}
+    .kpi{padding:10px 11px}
+    .kpi .v{font-size:17px}
+  }
+  @media print{
+    body{background:#fff; color:#111}
+    .banner,nav.tabs,.mv,.btn{display:none}
+    .panel{display:block !important; page-break-before:always}
+    .card,.kcard,.col{border-color:#ccc}
+  }
+</style>
+</head>
+<body>
+
+<div class="banner">
+  <span class="dot"></span>
+  <span class="txt">미팅 시연용 프리뷰 (로컬 본체 v1 기반 · 오프라인 동작)</span>
+  <span class="meta">데이터 기준 2026-12-15 05:40 KST · 대외 공유본</span>
+</div>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div class="logo" aria-hidden="true">꿀</div>
+      <div>
+        <h1>꿀템발견소 통합 OS</h1>
+        <p class="hero-sub">제목 한 줄 → 7채널 초안 → 007 검수 → 공정판 → 예약·발행 → 성과까지 한 화면</p>
+      </div>
+      <div class="hero-badges">
+        <span class="tag honey">로컬 본체 v1</span>
+        <span class="tag ok">오프라인 실행</span>
+        <span class="tag info">Next.js 15 + Supabase</span>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="k">편성 에피소드</div><div class="v">9편</div><div class="s">E01~E09 · 공구 1건 별도</div></div>
+      <div class="kpi"><div class="k">연결 채널</div><div class="v">7</div><div class="s">블로그·클립·쇼츠·릴스·틱톡·스레드·인포크</div></div>
+      <div class="kpi"><div class="k">007 검수룰</div><div class="v">19</div><div class="s">차단 12 · 경고 7</div></div>
+      <div class="kpi"><div class="k">자동 점검</div><div class="v">55건</div><div class="s">DB 검증 통과 (PG 16.2 재현)</div></div>
+      <div class="kpi"><div class="k">E01 라이브</div><div class="v">5채널</div><div class="s">조회 280 (05:40 기준) · 고정댓글·노출 점검</div></div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="화면 전환">
+    <button class="tab" role="tab" id="tab-make" data-tab="make" aria-selected="true">① 원클릭 제작기 <span>/make</span></button>
+    <button class="tab" role="tab" id="tab-board" data-tab="board" aria-selected="false">② 공정판 <span>/board</span></button>
+    <button class="tab" role="tab" id="tab-queue" data-tab="queue" aria-selected="false">③ 발행 큐 <span>/queue</span></button>
+  </nav>
+
+  <main>
+    <!-- ============================== /make ============================== -->
+    <section class="panel active" id="panel-make" role="tabpanel" aria-labelledby="tab-make">
+      <div class="grid-2">
+        <div class="card">
+          <h2>입력 <span class="tag">사람이 누르는 버튼은 3번</span></h2>
+          <label class="field">브랜드
+            <select id="fBrand">
+              <option value="kkultem" selected>꿀템발견소 (kkultem)</option>
+              <option value="radiant-biotite">레디안흑운모 (radiant-biotite)</option>
+            </select>
+          </label>
+          <label class="field">제목 <span class="help">검색·쇼츠에서 쓸 한 줄</span>
+            <input type="text" id="fTitle" value="캔들워머" autocomplete="off">
+          </label>
+          <label class="field">상품명
+            <input type="text" id="fProduct" value="MANTIC 캔들워머 GU10 버튼 KS2049T" autocomplete="off">
+          </label>
+          <div class="row2">
+            <label class="field">가격 <span class="help">표기용</span>
+              <input type="text" id="fPrice" value="21,680원" autocomplete="off">
+            </label>
+            <label class="field">가격 기준일 <span class="help">비우면 가격 미표기</span>
+              <input type="date" id="fDate" value="2026-12-14">
+            </label>
+          </div>
+          <fieldset class="ch">
+            <legend>채널 (기본 7개)</legend>
+            <div id="fChannels"></div>
+          </fieldset>
+          <div class="actions">
+            <button class="btn primary" id="btnBench">1단계 · 포맷 벤치마킹</button>
+            <span class="tag warn" id="benchState">TOP5 미리보기 · 모의 점수</span>
+          </div>
+          <p class="hint">시연 팁: 제목에 <b>최저가</b>를 넣고 다시 눌러 보세요 — 007 검수가 차단하고, 고칠 문구를 제안합니다.</p>
+        </div>
+
+        <div class="card">
+          <h2>1단계 결과 · 포맷 TOP5 <span class="tag warn">모의 점수</span></h2>
+          <p class="sec-note">한국 쇼핑채널 상위 포맷을 점수화한 결과입니다. 지금 점수는 <b>모의 점수</b>이며, 실측 수집(데이터랩·유튜브)은 Phase 2에서 붙습니다.</p>
+          <div class="bench-list" id="benchList">
+            <p class="empty">제목을 넣고 <b>[1단계 · 포맷 벤치마킹]</b>을 누르면 TOP5 카드가 나옵니다.</p>
+          </div>
+          <div class="actions">
+            <button class="btn" id="btnCompose" disabled>2단계 · 이 포맷으로 제작 (7채널 초안 + 검수)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="makeRun" hidden>
+        <h2>2단계 · 초안 생성 + 007 검수</h2>
+        <div class="runlog" id="runLog"></div>
+
+        <div id="draftWrap" hidden>
+          <div class="draft-head" style="margin-top:16px">
+            <h3 style="margin:0">7채널 초안</h3>
+            <span class="meta" id="draftMeta"></span>
+          </div>
+          <div class="chips" id="channelChips" style="margin-top:8px"></div>
+          <div id="draftPanels"></div>
+
+          <h3>007 검수 리포트</h3>
+          <div class="check-summary" id="checkSummary"></div>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>룰</th><th>등급</th><th>무엇을 잡나</th><th>근거</th><th>결과</th><th>조치</th></tr></thead>
+              <tbody id="checkBody"></tbody>
+            </table>
+          </div>
+          <p class="hint" id="checkHint"></p>
+
+          <div class="actions">
+            <button class="btn primary" id="btnToQueue">이 초안을 발행 큐로 보내기</button>
+            <button class="btn" id="btnFix" hidden>제안 문구로 자동 수정 후 다시 검수</button>
+            <span class="tag" id="queueState">공정판 S4 대기</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== /board ============================== -->
+    <section class="panel" id="panel-board" role="tabpanel" aria-labelledby="tab-board">
+      <div class="board-toolbar">
+        <div class="chips" id="brandFilter">
+          <button class="chip" data-brand="all" aria-pressed="true">전체</button>
+          <button class="chip" data-brand="kkultem" aria-pressed="false">꿀템발견소</button>
+          <button class="chip" data-brand="radiant-biotite" aria-pressed="false">레디안흑운모</button>
+        </div>
+        <span class="hint">카드를 끌어 옮기거나 <b>← →</b> 버튼으로 이동 · <b>S5는 최근 검수 통과 리포트가 있어야</b> 넘어갑니다(로컬 본체와 같은 가드)</span>
+      </div>
+      <div class="board" id="board"></div>
+      <div class="guard" id="boardGuard">S0 씨앗 → S1 벤치마킹 → S2 포맷 확정 → S3 제작 → S4 검수 → S5 예약·발행 → S6 성과·정산. 되돌릴 때는 사유가 이력(production_events)에 남습니다.</div>
+    </section>
+
+    <!-- ============================== /queue ============================== -->
+    <section class="panel" id="panel-queue" role="tabpanel" aria-labelledby="tab-queue">
+      <div class="kpis" id="queueKpis" style="margin-top:0"></div>
+
+      <div class="card">
+        <h2>발행 큐 <span class="tag">완료는 게시 URL·ID가 있을 때만 기록</span></h2>
+        <div class="chips" id="queueFilter" style="margin-bottom:10px">
+          <button class="chip" data-st="all" aria-pressed="true">전체</button>
+          <button class="chip" data-st="wait" aria-pressed="false">대기</button>
+          <button class="chip" data-st="run" aria-pressed="false">진행</button>
+          <button class="chip" data-st="done" aria-pressed="false">완료</button>
+          <button class="chip" data-st="need" aria-pressed="false">확인필요</button>
+        </div>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>에피소드</th><th>채널</th><th>상태</th><th>시점</th><th>메모</th></tr></thead>
+            <tbody id="queueBody"></tbody>
+          </table>
+        </div>
+        <p class="hint">네이버 채널은 <b>임시저장까지만</b> 워커가 처리하고, 발행 버튼은 사람이 누릅니다. 재시도 3회를 넘기면 실패로 남겨 사람에게 넘깁니다.</p>
+      </div>
+
+      <div class="card">
+        <h2>007 검수룰 — 정본 19건 <span class="tag ok">db:verify 55건 통과</span></h2>
+        <p class="sec-note">룰은 DB 한 테이블(<b>compliance_rules</b>)이 정본입니다. 006 시드 이후 강화된 룰은 <b>007 upsert</b>로 기존 DB에도 반영됩니다(재실행 시 변경 0건).</p>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>코드</th><th>등급</th><th>잡는 것</th><th>조치</th><th>근거</th></tr></thead>
+            <tbody id="rulesBody"></tbody>
+          </table>
+        </div>
+
+        <h3>필수 고지문 6종 — 한 곳에서 관리</h3>
+        <ul class="tight" id="disclosureList"></ul>
+
+        <h3>하드코딩된 안전장치</h3>
+        <ul class="tight">
+          <li><b>검수 없는 발행 불가</b> — S4 통과 리포트가 없으면 S5 이동이 409로 막힙니다.</li>
+          <li><b>자동 발행 없음</b> — 네이버는 임시저장까지, 유튜브·틱톡은 비공개/초안까지.</li>
+          <li><b>완료 판정</b> — 게시 URL·게시 ID가 있어야 완료로 기록됩니다.</li>
+          <li><b>브랜드 격리</b> — 다른 브랜드 이름·계정·이미지가 섞이면 차단됩니다.</li>
+          <li><b>가격 표기</b> — 가격에는 기준일을 붙이고, 기준일이 없으면 문구에서 가격을 뺍니다.</li>
+          <li><b>개인·내부 정보</b> — 내부 연락처·계정은 발행물에 나가지 않고, 대외 번호만 자동 치환됩니다.</li>
+        </ul>
+
+        <details class="more">
+          <summary>화면·API 계약 (개발 확인용)</summary>
+          <div class="body">
+            <div><b>POST</b> /api/os/bench → TOP5 + 템플릿 저장</div>
+            <div><b>POST</b> /api/os/make → 7채널 초안·검수·큐 (step: compose)</div>
+            <div><b>GET·PATCH</b> /api/os/productions → 공정판 카드·단계 이동(S5 가드)</div>
+            <div><b>GET·POST·PATCH</b> /api/os/queue → 큐 조회·등록·재시도</div>
+            <div><b>POST·GET</b> /api/os/check → 문구 검수·최근 결과</div>
+            <div class="muted" style="margin-top:6px">Mock 모드(.data/os.json)와 Supabase 모드가 같은 계약으로 동작합니다. 이 프리뷰는 고정 데이터로 같은 흐름을 재현합니다.</div>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div><b>꿀템발견소 통합 OS · 미팅 시연용 프리뷰</b> — 이 파일은 서버·인터넷 없이 브라우저에서 바로 열리는 단독 HTML입니다. 실제 본체는 대표님 PC 로컬(<b>localhost:3000</b>)에서 동작하며, Supabase 연결과 외부 배포가 끝나면 같은 화면을 링크로 공유할 수 있습니다.</div>
+    <div class="frow">
+      <span>대외 상담·업무 <b>010-6467-2700</b></span>
+      <span>링크 모음 <b>link.inpock.co.kr/kkultem_find</b></span>
+      <span>데이터 기준 <b>2026-12-15 05:40 KST</b></span>
+      <span>화면 3종 <b>/make · /board · /queue</b></span>
+    </div>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ------------------------------------------------------------------ *
+   * 0. 공통
+   * ------------------------------------------------------------------ */
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  var BRANDS = {
+    kkultem: { label: "꿀템발견소", color: "#f5b73d", legal: false },
+    "radiant-biotite": { label: "레디안흑운모", color: "#8fa4ff", legal: true }
+  };
+
+  var toastTimer = null;
+  function toast(msg, ms) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("on");
+    if (toastTimer) { clearTimeout(toastTimer); }
+    toastTimer = setTimeout(function () { t.classList.remove("on"); }, ms || 3200);
+  }
+
+  /* ------------------------------------------------------------------ *
+   * 1. 탭
+   * ------------------------------------------------------------------ */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  function showTab(name) {
+    tabs.forEach(function (b) {
+      var on = b.getAttribute("data-tab") === name;
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    ["make", "board", "queue"].forEach(function (n) {
+      var p = $("panel-" + n);
+      if (p) { p.classList.toggle("active", n === name); }
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  tabs.forEach(function (b) {
+    b.addEventListener("click", function () { showTab(b.getAttribute("data-tab")); });
+  });
+
+  /* ------------------------------------------------------------------ *
+   * 2. 채널 정의
+   * ------------------------------------------------------------------ */
+  var CHANNELS = [
+    { key: "naver_blog", label: "네이버 블로그", aspect: "4:5 이미지 7매", target: "3,500~6,000자", mode: "임시저장까지 자동" },
+    { key: "naver_clip", label: "네이버 클립", aspect: "9:16", target: "15~45초", mode: "사람이 게시" },
+    { key: "youtube_shorts", label: "유튜브 쇼츠", aspect: "9:16 1080×1920", target: "30~59초", mode: "비공개 업로드까지" },
+    { key: "instagram_reels", label: "인스타 릴스", aspect: "9:16", target: "15~60초", mode: "사람이 게시" },
+    { key: "tiktok", label: "틱톡", aspect: "9:16", target: "15~60초", mode: "초안까지" },
+    { key: "threads_facebook", label: "스레드·페이스북", aspect: "카드 1~3장", target: "첫 문장 훅", mode: "사람이 게시" },
+    { key: "inpock", label: "인포크링크", aspect: "블록", target: "카드 1장", mode: "사람이 게시" }
+  ];
+  function channelLabel(k) {
+    for (var i = 0; i < CHANNELS.length; i++) { if (CHANNELS[i].key === k) { return CHANNELS[i].label; } }
+    return k;
+  }
+
+  /* 채널 체크박스 */
+  (function buildChannels() {
+    var box = $("fChannels");
+    var html = "";
+    CHANNELS.forEach(function (c, i) {
+      html += '<label class="chbox"><input type="checkbox" value="' + c.key + '" checked> ' + esc(c.label) + "</label>";
+    });
+    box.innerHTML = html;
+  })();
+  function selectedChannels() {
+    var out = [];
+    var inputs = $("fChannels").querySelectorAll("input[type=checkbox]");
+    Array.prototype.forEach.call(inputs, function (i) { if (i.checked) { out.push(i.value); } });
+    return out;
+  }
+
+  /* ------------------------------------------------------------------ *
+   * 3. 포맷 벤치마킹 (모의 점수)
+   * ------------------------------------------------------------------ */
+  var FORMATS = [
+    {
+      name: "3초 훅 + 스펙 3컷", score: 92,
+      why: "쇼핑 쇼츠 상위 포맷 — 첫 3초에 제품 등장, 자막으로 스펙 3개만",
+      beat: "훅 3초 · 문제 9초 · 확인 3컷 12초 · 사용 9초 · CTA 5초",
+      avoid: "가격만 강조, 근거 없는 비교",
+      path: "유튜브 쇼핑 태그 + 검색 상위 키워드"
+    },
+    {
+      name: "비포·애프터 비교형", score: 88,
+      why: "쓰기 전/후를 한 화면에 — 저장률이 높은 구조",
+      beat: "비포 4초 · 전환 4초 · 애프터 8초 · 스펙 8초 · CTA 4초",
+      avoid: "과장된 전후 비교(표시광고법)",
+      path: "릴스·틱톡 저장 유도"
+    },
+    {
+      name: "구성·언박싱 체크형", score: 85,
+      why: "구성품을 늘어놓고 '무엇이 들어 있나'를 먼저 답함",
+      beat: "박스 3초 · 구성 나열 12초 · 사용 10초 · CTA 5초",
+      avoid: "별매품을 포함으로 오인시키는 표현",
+      path: "네이버 블로그 비교표와 세트 운영"
+    },
+    {
+      name: "계절·선물 캠페인형", score: 81,
+      why: "선물 의도 키워드와 함께 노출 — 시즌 검색량 흡수",
+      beat: "상황 4초 · 제품 6초 · 포인트 3개 14초 · CTA 4초",
+      avoid: "재고·배송 단정",
+      path: "선물·집들이 키워드 + 인포크 링크"
+    },
+    {
+      name: "블로그 비교표 + 쇼츠 재편집", score: 78,
+      why: "긴 글 한 편을 쇼츠·릴스·틱톡 3벌로 다시 쪼개 쓰는 구조",
+      beat: "블로그 4,000자 · 숏폼 3벌",
+      avoid: "같은 문구 복사(채널별 규격 무시)",
+      path: "검색 유입 + 숏폼 도달 동시"
+    }
+  ];
+  var selectedFormat = null;
+
+  function renderBench(title) {
+    var h = 0;
+    for (var i = 0; i < title.length; i++) { h = (h * 31 + title.charCodeAt(i)) % 997; }
+    var html = "";
+    FORMATS.forEach(function (f, i) {
+      var sc = Math.max(60, Math.min(97, f.score + ((h + i * 7) % 5) - 2));
+      html += '<div class="bench" data-i="' + i + '" role="button" tabindex="0">' +
+        '<div class="row"><span class="rank">' + (i + 1) + '</span><span class="name">' + esc(f.name) + '</span>' +
+        '<span class="score">' + sc + '점</span></div>' +
+        '<div class="bar"><i style="width:' + sc + '%"></i></div>' +
+        '<div class="why"><b>근거</b> ' + esc(f.why) + '</div>' +
+        '<div class="why"><b>비트</b> ' + esc(f.beat) + '</div>' +
+        '<div class="why"><b>피할 것</b> ' + esc(f.avoid) + ' · <b>검색 경로</b> ' + esc(f.path) + '</div>' +
+        '<div class="pick"><span class="tag ok">선택됨 — 아래 [2단계] 버튼을 누르세요</span></div>' +
+        '</div>';
+    });
+    $("benchList").innerHTML = html;
+    Array.prototype.forEach.call($("benchList").querySelectorAll(".bench"), function (el) {
+      function pick() {
+        Array.prototype.forEach.call($("benchList").querySelectorAll(".bench"), function (b) { b.classList.remove("sel"); });
+        el.classList.add("sel");
+        selectedFormat = FORMATS[parseInt(el.getAttribute("data-i"), 10)];
+        $("btnCompose").disabled = false;
+      }
+      el.addEventListener("click", pick);
+      el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+    });
+    selectedFormat = null;
+    $("btnCompose").disabled = true;
+  }
+
+  $("btnBench").addEventListener("click", function () {
+    var title = $("fTitle").value.trim() || "제목 없음";
+    renderBench(title);
+    $("benchState").textContent = "TOP5 " + FORMATS.length + "건 · 모의 점수";
+    $("benchState").className = "tag warn";
+    toast("1단계 완료 — 포맷 TOP5를 만들었습니다. 카드를 하나 고르세요.");
+  });
+
+  /* ------------------------------------------------------------------ *
+   * 4. 초안 생성
+   * ------------------------------------------------------------------ */
+  function ctxNow() {
+    var brand = $("fBrand").value;
+    var title = ($("fTitle").value || "").trim();
+    var product = ($("fProduct").value || "").trim();
+    var price = ($("fPrice").value || "").trim();
+    var dateRaw = $("fDate").value;
+    var dateKo = "";
+    if (dateRaw) {
+      var p = dateRaw.split("-");
+      if (p.length === 3) { dateKo = parseInt(p[1], 10) + "/" + parseInt(p[2], 10) + " 기준"; }
+    }
+    if (!title) { title = "제목 없음"; }
+    if (!product) { product = title; }
+    var priceLine = (price && dateKo) ? (dateKo + " " + price) : "가격은 상품 페이지에서 확인";
+    var priceShort = (price && dateKo) ? price : "가격 확인";
+    return {
+      brand: brand, brandLabel: BRANDS[brand].label, legal: BRANDS[brand].legal,
+      title: title, product: product, price: price, dateKo: dateKo,
+      priceLine: priceLine, priceShort: priceShort, dateRaw: dateRaw
+    };
+  }
+
+  function disclosureBlog(c) {
+    if (c.legal) { return "이 글은 자사 제품을 소개하는 광고 콘텐츠임을 밝힙니다."; }
+    return "이 포스팅은 쿠팡 파트너스·네이버 쇼핑 커넥트 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.";
+  }
+  function disclosureVideo(c) {
+    if (c.legal) { return "이 콘텐츠는 자사 제품을 소개하는 광고 콘텐츠임을 밝힙니다."; }
+    return "이 콘텐츠는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.";
+  }
+  function tagMain(c) { return c.legal ? "#레디안흑운모" : "#꿀템발견소"; }
+  function homeLink(c) { return c.legal ? "radiantbiotite.com" : "link.inpock.co.kr/kkultem_find"; }
+  function legalLine(c) {
+    if (!c.legal) { return ""; }
+    return "\n※ 본 콘텐츠는 문헌상 보고된 소재 특성을 소개하며, 질병의 예방·개선을 목적으로 하지 않습니다.";
+  }
+
+  function buildDraft(key, c) {
+    var T = c.title, P = c.product, PL = c.priceLine, PS = c.priceShort;
+    if (key === "naver_blog") {
+      return "■ 결론부터 (3줄)\n" + T + " — " + P + "\n" + PL + "\n" +
+        (c.legal ? "문헌에서 보고된 소재 특성과 쓰는 방법만 정리했습니다." : "매일 쓰는 물건이라 '사기 전에 볼 것'만 정리했습니다.") +
+        legalLine(c) + "\n\n" +
+        disclosureBlog(c) + "\n\n" +
+        "[본문]\n" +
+        "■ 이런 분께 맞습니다\n" +
+        "· 집에서 같은 물건을 매일 쓰는 분\n" +
+        "· 구성이 단순하고 관리가 쉬운 쪽을 원하는 분\n" +
+        "· 가격대가 부담 없이 가볍게 시작하고 싶은 분\n" +
+        "이런 경우는 패스하세요 — 설치 자리가 좁거나, 소모품 교체를 피하고 싶은 분.\n\n" +
+        "■ 왜 이걸 골랐나\n" +
+        "1. 쓰는 순간의 불편이 적습니다. 버튼·구성이 단순해 매일 쓰기 좋습니다.\n" +
+        "2. 관리 항목이 적습니다. 소모품이 있는지, 별매가 있는지를 표로 먼저 정리했습니다.\n" +
+        "3. 가격대가 낮습니다 — " + PL + ".\n\n" +
+        "■ 사기 전 확인 3가지\n" +
+        "① 구성 — 본품에 무엇이 들어 있고, 무엇을 따로 사야 하는지\n" +
+        "② 규격 — 크기·전원 방식이 우리 집 자리와 맞는지\n" +
+        "③ 유지비 — 소모품 교체 주기와 가격\n\n" +
+        "■ 스펙 한눈에 (표)\n" +
+        "| 항목 | 내용 |\n" +
+        "| 구성 | 본품 + 기본 구성 (상품 페이지 기준) |\n" +
+        "| 규격 | 판매처 표기 기준 |\n" +
+        "| 전원·방식 | 판매처 표기 기준 |\n" +
+        "| 가격 | " + PL + " |\n" +
+        "| 배송 | 판매처 정책 기준 |\n\n" +
+        "■ 비슷한 제품과 비교 (3종)\n" +
+        "| 구분 | 이번 상품 | 대안 1 | 대안 2 |\n" +
+        "| 가격대 | " + PS + " | 저가형 | 상위형 |\n" +
+        "| 구성 | 본품 중심 | 최소 구성 | 구성 풍부 |\n" +
+        "| 이런 분께 | 매일 쓰는 분 | 한 번 써보는 분 | 오래 쓰는 분 |\n\n" +
+        "■ 자주 묻는 질문 3\n" +
+        "Q1. 선물용으로 괜찮을까요?\n" +
+        "A1. 포장과 교환 조건은 판매처 기준입니다. 선물이라면 배송일과 교환 규정을 먼저 보세요.\n" +
+        "Q2. 관리가 어렵지 않나요?\n" +
+        "A2. 구성이 단순한 편입니다. 소모품이 있으면 교체 주기만 기억하면 됩니다.\n" +
+        "Q3. 비슷한 제품과 뭐가 다른가요?\n" +
+        "A3. 위 비교표처럼 구성과 가격대가 다릅니다. 쓰는 목적에 맞춰 고르세요.\n\n" +
+        "■ 마무리 + 링크\n" +
+        T + ", 매일 쓰는 물건일수록 구성과 규격을 먼저 보세요. 선물·집들이용으로도 추천할 만합니다.\n" +
+        "▶ 자세히 보기: " + homeLink(c) + (c.legal ? "" : " (#11)") + "\n" +
+        "※ 가격은 " + (c.dateKo || "기준일 확인 후") + "이며 판매처·시점에 따라 달라집니다.\n\n" +
+        "[이미지] 4:5 7매 — 대표컷·구성컷·사용컷 3·비교표·CTA\n" +
+        "[내부링크] " + (c.legal ? "지난 글: 흑운모 파우더 · 겨울 루틴" : "지난 꿀템: 캔들워머 · 발열조끼");
+    }
+    if (key === "naver_clip") {
+      return "[9:16 · 32초 · 6컷]\n" +
+        "1) 0:00–0:04 훅 — 제품이 화면에 들어옴 / 자막 \"" + T + "\"\n" +
+        "2) 0:04–0:10 구성 — 구성품을 한 줄로 나열, 손으로 짚기\n" +
+        "3) 0:10–0:18 사용 — 실제로 쓰는 손 클로즈업\n" +
+        "4) 0:18–0:24 비교 — 크기·규격을 손으로 표시\n" +
+        "5) 0:24–0:30 주의 — \"소모품·별매는 상품 페이지에서\"\n" +
+        "6) 0:30–0:32 CTA — \"구성·가격은 프로필 링크\"\n\n" +
+        "■ 캡션\n" + T + " 써보고 남긴 3가지. 구성·가격은 프로필 링크에 정리했습니다.\n" +
+        disclosureVideo(c) + legalLine(c) + "\n\n" +
+        "■ 해시태그 5\n" + tagMain(c) + " #살림꿀템 #홈템 #리뷰 #클립\n\n" +
+        "■ 표시\n· AI 생성 장면 포함 · 광고(제휴) 표시 켬\n" +
+        "■ 게시 조건\n· 실사 1컷 확보 후 게시(계정 정책) — 실사 컷 없으면 보류";
+    }
+    if (key === "youtube_shorts") {
+      return "[9:16 1080×1920 · 목표 38초]\n\n" +
+        "■ 제목 3안\n1) " + T + ", 사기 전에 이 3개만 보세요 #shorts\n" +
+        "2) " + T + " 구성·규격 3분 정리 #shorts\n" +
+        "3) 집에서 매일 쓰는 " + T + ", 솔직 정리 #shorts\n\n" +
+        "■ 0:00–0:03 훅\n화면: 손이 제품을 집어 드는 클로즈업 / 자막: \"" + T + ", 이 3개만 보세요\"\n\n" +
+        "■ 0:03–0:12 문제\n내레이션: \"사고 나서 후회하는 건 대부분 구성과 규격을 안 보고 산 경우입니다.\"\n" +
+        "화면: 포장을 열어 구성품을 한 줄로 늘어놓는 컷\n\n" +
+        "■ 0:12–0:24 확인 3컷\n① 구성 — \"본품에 뭐가 들어 있나\"\n② 규격 — \"우리 집 자리에 맞나\"\n③ 유지비 — \"소모품이 있나\"\n" +
+        "자막 3컷 + 손가락으로 가리키는 동작\n\n" +
+        "■ 0:24–0:33 사용\n실제 쓰는 장면 2컷, 그중 1컷은 소리를 살립니다(무음 영상 방지)\n\n" +
+        "■ 0:33–0:38 CTA\n\"" + T + " 구성·가격은 프로필 링크에 정리했습니다.\"\n\n" +
+        "■ 설명 (첫 줄 = 대가성 고지)\n" + disclosureVideo(c) + "\n" + P + "\n" + PL + "\n" +
+        "구성·규격은 상품 페이지 기준입니다.\n" +
+        "이 영상에는 AI로 생성한 이미지·장면이 포함되어 있습니다." + legalLine(c) + "\n" +
+        "▶ 정리 링크: " + homeLink(c) + "\n\n" +
+        "■ 태그\n" + tagMain(c) + " #살림꿀템 #홈템 #shorts #리뷰\n\n" +
+        "■ 고정댓글\n구성·가격은 프로필 링크에 정리했습니다. " + (c.legal ? "이 콘텐츠는 자사 제품 소개 글로, 광고임을 밝힙니다." : "이 콘텐츠는 쿠팡 파트너스·네이버 쇼핑 커넥트 활동으로 수수료를 받습니다.") + "\n\n" +
+        "■ 제작 점검\n· BGM: 유튜브 오디오 보관함 음원만(쇼핑 태그 유지)\n· 음량 -14 LUFS · 무음 구간 0건 검사\n· 썸네일 A/B/C 3안 중 1안 선택";
+    }
+    if (key === "instagram_reels") {
+      return "[9:16 · 15~60초]\n\n■ 캡션 (첫 줄 = 고지)\n" +
+        (c.legal ? "이 콘텐츠는 자사 제품 소개 글로, 광고임을 밝힙니다." : "이 콘텐츠는 쿠팡 파트너스·네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 받을 수 있습니다.") + "\n" +
+        T + (c.legal ? " — 겨울 루틴에 더한 한 가지\n" : " 하나로 달라지는 집 안 분위기\n") +
+        "· 구성: " + P + "\n· 가격: " + PL + "\n· 구성·규격은 상품 페이지 기준" + legalLine(c) + "\n" +
+        "👉 링크는 프로필(" + homeLink(c) + ")\n\n" +
+        "■ 해시태그 8\n" + tagMain(c) + " #살림꿀템 #홈템 #리뷰 #집꾸미기 #선물 #릴스 #꿀템\n\n" +
+        "■ 표시\n· AI 콘텐츠 라벨 켬\n■ 댓글\n구성·가격 정리 → 프로필 링크 / 제휴 고지 1줄";
+    }
+    if (key === "tiktok") {
+      return "[9:16 · 15~60초]\n\n■ 캡션 (첫 줄 = 고지)\n" +
+        disclosureVideo(c) + "\n" +
+        T + ", 사기 전에 보세요.\n· 구성 " + P + "\n· " + PL + "\n\n" +
+        "■ 해시태그 6\n" + tagMain(c) + " #살림꿀템 #홈템 #리뷰 #틱톡쇼핑 #꿀템\n\n" +
+        "■ 표시\n· AI 생성 라벨 켬\n■ 첫 댓글 (링크 없이 — 필터 회피)\n" +
+        "구성·가격은 프로필 링크에 정리했습니다. 이 콘텐츠는 제휴 활동으로 수수료를 받습니다.";
+    }
+    if (key === "threads_facebook") {
+      return "[카드 1~3장]\n\n■ 첫 문장 (훅)\n" +
+        T + ", 사기 전에 구성부터 보세요. 이 3개만 보면 실패가 적습니다.\n\n" +
+        "■ 본문\n① 구성 ② 규격 ③ 유지비\n" + P + " · " + PL + "\n" +
+        "정리 링크: " + homeLink(c) + "\n" +
+        "고지: " + disclosureBlog(c) + legalLine(c) + "\n\n" +
+        "■ 답글 (고정)\n링크·구성 정리 + 제휴 고지 1줄";
+    }
+    return "[인포크링크 카드]\n\n■ 카드 제목\n" + (c.legal ? "" : "#11 ") + T + " — " + PS + " · 가격 확인\n\n" +
+      "■ 설명\n" + PL + " · 배송 판매처 기준 · 구성 본품 기준\n\n" +
+      "■ 이미지\n1:1 대표컷 (가격·구성 문구는 이미지에 넣지 않음)\n\n" +
+      "■ 링크\n" + (c.legal ? "브랜드 페이지 상의 상세 링크" : "네이버 쇼핑 커넥트 링크(상품별 발급)") + " — 링크 상품과 원고 상품이 같은지 대조\n\n" +
+      "■ 고지\n" + (c.legal ? "브랜드 페이지 상단에 광고 표기" : "페이지 상단에 쿠팡 파트너스·네이버 쇼핑 커넥트 문구 병기");
+  }
+
+  /* ------------------------------------------------------------------ *
+   * 5. 007 검수 엔진 (브라우저 시뮬레이션)
+   * ------------------------------------------------------------------ */
+  var RULES = [
+    { code: "R-의료법-치료", brand: "radiant-biotite", sev: "block", re: /치료(?!를?\s*받)/, what: "질병 치료 단정", law: "의료법 제56조", fix: "도움을 줄 수 있습니다(개인차)" },
+    { code: "R-의료법-효능", brand: "radiant-biotite", sev: "block", re: /효능|만성질환|혈액\s*순환\s*(촉진|개선)/, what: "질병 예방·효능 표현", law: "의료법 제56조", fix: "문헌상 보고된 소재 특성" },
+    { code: "R-의료법-보장", brand: "radiant-biotite", sev: "block", re: /보장(?!된|하는\s*것은)/, what: "효과 보장 표현", law: "표시광고법 제3조", fix: "도움이 될 수 있습니다(개인차)" },
+    { code: "R-약사법-한약재", brand: "radiant-biotite", sev: "block", re: /한약재\s*(운모|흑운모)|약효/, what: "한약재·의약품 오인", law: "약사법 제31조", fix: "광물 소재(운모)" },
+    { code: "R-비료법", brand: "radiant-biotite", sev: "block", re: /비료\s*(효과|성분)|비료로\s*판매/, what: "공정규격 확인 전 비료 판매·효능", law: "비료관리법(2025-10-01 시행)", fix: null },
+    { code: "R-혼동-백운모", brand: "radiant-biotite", sev: "warn", re: /백운모/, what: "백운모와 혼동", law: "표시광고법 제3조", fix: "흑운모(백운모와 다른 광물)" },
+    { code: "K-최저가", brand: "kkultem", sev: "block", re: /최저가|최저\s*가격|가장\s*싸/, what: "근거 없는 최저가", law: "표시광고법 제3조", fix: "가격 비교(기준일 병기)" },
+    { code: "K-1위", brand: "kkultem", sev: "block", re: /1위|판매\s*1위|베스트\s*1위/, what: "근거 없는 순위", law: "표시광고법 제3조", fix: null },
+    { code: "K-완벽", brand: "kkultem", sev: "block", re: /완벽(?!하지\s*않)|무조건|100\s*%/, what: "과장·단정", law: "표시광고법 제3조", fix: null },
+    { code: "K-추천보증", brand: "kkultem", sev: "warn", re: /추천|보증/, what: "대가성 없는 추천·보증", law: "공정위 추천보증 심사지침", fix: "대가성 고지와 함께 사용" },
+    { code: "K-가성비", brand: "kkultem", sev: "warn", re: /가성비/, what: "주관 표현", law: "표시광고법 제3조", fix: "기준(가격대·구성) 함께 적기" },
+    { code: "P-가맹", brand: "pet-town", sev: "block", re: /가맹\s*(모집|문의)|수익\s*보장/, what: "정보공개서 등록 전 가맹 모집", law: "가맹사업법 제6조", fix: null },
+    { code: "P-진료", brand: "pet-town", sev: "warn", re: /진료|치료/, what: "진료 주체 오인", law: "동물보호법", fix: "제휴병원 진료" },
+    { code: "B-최고", brand: "byeongcheon-sundae-jinju", sev: "warn", re: /최고|원조/, what: "근거 없는 최고·원조", law: "표시광고법 제3조", fix: null },
+    { code: "C-자리표시자", brand: null, sev: "block", re: /\{\{[^}]+\}\}|\[링크\]|TODO|[AB]안|확인\s*필요/, what: "자리표시자·미확인 링크·비교안 라벨", law: "kkultem 작업지침 §5-3", fix: "확정 값으로 채우거나 문장 삭제" },
+    { code: "C-AI라벨", brand: null, sev: "warn", re: /AI\s*(생성|활용)|AI로\s*생성/, what: "AI 생성 장면 라벨", law: "유튜브·네이버 클립 AI 표시", fix: "라벨 켜짐 확인" },
+    { code: "C-가격기준일", brand: null, sev: "warn", priceOnly: true, what: "가격 표기에 기준일 없음", law: "kkultem 작업지침 §5-8", fix: "기준일을 입력하면 문구에 가격 포함" },
+    { code: "C-유튜브BGM", brand: null, sev: "block", re: /AI\s*음악|임의\s*음원|사운드\s*보관함\s*외/, what: "쇼핑 태그를 막는 음원", law: "YouTube 고객센터(2026-11-29)", fix: "오디오 보관함 음원으로 교체" }
+  ];
+
+  var PUBLIC_PHONE = "010-6467-2700";
+  var FOREIGN = {
+    kkultem: ["레디안흑운모", "레디안 흑운모", "radiantbiotite", "펫타운", "Pet-Town"],
+    "radiant-biotite": ["꿀템발견소", "펫타운", "Pet-Town"]
+  };
+
+  function findPhones(text) {
+    var m = text.match(/01[016-9][\-\s.]?\d{3,4}[\-\s.]?\d{4}/g) || [];
+    var out = [];
+    m.forEach(function (p) {
+      var d = p.replace(/[^0-9]/g, "");
+      if (d !== PUBLIC_PHONE.replace(/[^0-9]/g, "")) { out.push(p); }
+    });
+    return out;
+  }
+
+  function runCheck(c, drafts) {
+    var text = [c.title, c.product, c.price].join("\n");
+    drafts.forEach(function (d) { text += "\n" + d.body; });
+
+    var rows = [];
+    RULES.forEach(function (r) {
+      if (r.brand && r.brand !== c.brand) { return; }
+      if (r.code === "C-가격기준일") {
+        var noDate = !!c.price && !c.dateKo;
+        rows.push({
+          code: r.code, sev: r.sev, what: r.what, law: r.law, fix: r.fix,
+          status: noDate ? "warn" : "pass",
+          note: noDate ? "가격은 있는데 기준일이 없습니다 → 문구에서 가격을 뺐습니다" : "기준일과 함께 표기됨"
+        });
+        return;
+      }
+      var hits = [];
+      if (r.re) {
+        var mm = text.match(new RegExp(r.re.source, "g"));
+        if (mm) { hits = mm; }
+      }
+      var status = hits.length ? r.sev : "pass";
+      rows.push({
+        code: r.code, sev: r.sev, what: r.what, law: r.law, fix: r.fix, status: status,
+        note: hits.length ? ("검출 " + hits.length + "건 — '" + hits.slice(0, 2).join("', '") + "'") : "검출 없음"
+      });
+    });
+
+    /* 휴대폰 번호 — 대외 등록 번호 외에는 차단 */
+    var phones = findPhones(text);
+    rows.push({
+      code: "C-개인번호", sev: "block", what: "대외 등록 번호 외 휴대폰 번호", law: "2026-12-14 번호 통일 확정",
+      fix: "대외 번호로 자동 치환", status: phones.length ? "block" : "pass",
+      note: phones.length ? ("휴대폰 번호 " + phones.length + "건 검출(자동 마스킹)") : "검출 없음 · 대외 번호만 표기"
+    });
+
+    /* 브랜드 혼입 */
+    var foreign = FOREIGN[c.brand] || [];
+    var fHits = foreign.filter(function (t) { return text.indexOf(t) >= 0; });
+    rows.push({
+      code: "C-브랜드혼입", sev: "block", what: "다른 브랜드 이름·계정 섞임", law: "브랜드 격리 규칙",
+      fix: "다른 브랜드 표현 삭제", status: fHits.length ? "block" : "pass",
+      note: fHits.length ? ("검출 — " + fHits.join(", ")) : "검출 없음"
+    });
+
+    var cnt = { pass: 0, warn: 0, block: 0 };
+    rows.forEach(function (r) { cnt[r.status]++; });
+    return { rows: rows, count: cnt };
+  }
+
+  /* ------------------------------------------------------------------ *
+   * 6. 제작 실행 (2단계)
+   * ------------------------------------------------------------------ */
+  var lastResult = null;
+
+  function runCompose() {
+    var c = ctxNow();
+    var chans = selectedChannels();
+    if (!chans.length) { toast("채널을 1개 이상 선택하세요."); return; }
+    if (!selectedFormat) { toast("먼저 포맷 카드를 하나 고르세요."); return; }
+
+    $("makeRun").hidden = false;
+    $("draftWrap").hidden = true;
+    $("btnFix").hidden = true;
+
+    var steps = [
+      "편성 확정 — " + c.title + " · " + BRANDS[c.brand].label,
+      "kkultem v2.3 어댑터 — 12종 자료 생성(브리프·대본·썸네일 A/B)",
+      chans.length + "채널 초안 작성 — 선택 포맷: " + selectedFormat.name,
+      "007 검수 — 자리표시자·대가성·금지어·번호",
+      "공정판 S4 등록 · 발행 큐 대기 등록"
+    ];
+    var log = $("runLog");
+    log.innerHTML = steps.map(function (s, i) {
+      return '<div class="line" data-i="' + i + '"><span class="ic">✓</span><span>' + esc(s) + '</span><span class="ok-badge">' + (i === 1 ? "모의 결과 · 실제 실행 없음" : "") + "</span></div>";
+    }).join("");
+
+    var lines = log.querySelectorAll(".line");
+    var i = 0;
+    (function next() {
+      if (i >= lines.length) {
+        finishCompose(c, chans);
+        return;
+      }
+      lines[i].classList.add("on");
+      i++;
+      setTimeout(next, 340);
+    })();
+  }
+
+  function finishCompose(c, chans) {
+    var drafts = chans.map(function (k) {
+      return { key: k, label: channelLabel(k), body: buildDraft(k, c) };
+    });
+    var res = runCheck(c, drafts);
+    lastResult = { c: c, drafts: drafts, res: res, format: selectedFormat };
+
+    $("draftWrap").hidden = false;
+    $("draftMeta").textContent = BRANDS[c.brand].label + " · " + c.title + " · " + c.priceLine + " · 채널 " + drafts.length + "개";
+
+    $("channelChips").innerHTML = drafts.map(function (d, idx) {
+      return '<button class="chip" data-idx="' + idx + '" aria-pressed="' + (idx === 0 ? "true" : "false") + '">' + esc(d.label) + "</button>";
+    }).join("");
+
+    var panels = drafts.map(function (d, idx) {
+      var spec = CHANNELS.filter(function (x) { return x.key === d.key; })[0];
+      var chars = d.body.replace(/\s/g, "").length;
+      return '<div class="draft-panel" data-idx="' + idx + '" style="' + (idx === 0 ? "" : "display:none") + '">' +
+        '<div class="draft-head"><span class="tag">' + esc(spec.aspect) + "</span>" +
+        '<span class="tag info">' + esc(spec.mode) + "</span>" +
+        '<span class="meta">목표 ' + esc(spec.target) + " · 이 미리보기 " + chars.toLocaleString() + "자</span>" +
+        '<button class="btn sm" data-copy="' + idx + '" style="margin-left:auto">본문 복사</button></div>' +
+        '<pre class="draft" data-body="' + idx + '"></pre>' +
+        "</div>";
+    }).join("");
+    $("draftPanels").innerHTML = panels;
+    Array.prototype.forEach.call(document.querySelectorAll(".draft"), function (pre) {
+      var idx = parseInt(pre.getAttribute("data-body"), 10);
+      pre.textContent = drafts[idx].body;
+    });
+
+    Array.prototype.forEach.call($("channelChips").querySelectorAll(".chip"), function (ch) {
+      ch.addEventListener("click", function () {
+        var idx = parseInt(ch.getAttribute("data-idx"), 10);
+        Array.prototype.forEach.call($("channelChips").querySelectorAll(".chip"), function (x) { x.setAttribute("aria-pressed", "false"); });
+        ch.setAttribute("aria-pressed", "true");
+        Array.prototype.forEach.call(document.querySelectorAll(".draft-panel"), function (p) {
+          p.style.display = (parseInt(p.getAttribute("data-idx"), 10) === idx) ? "" : "none";
+        });
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function (b) {
+      b.addEventListener("click", function () {
+        var idx = parseInt(b.getAttribute("data-copy"), 10);
+        copyText(drafts[idx].body, drafts[idx].label + " 초안을 복사했습니다");
+      });
+    });
+
+    renderCheck(res);
+
+    var blocked = res.count.block > 0;
+    var qbtn = $("btnToQueue");
+    qbtn.disabled = blocked;
+    qbtn.className = blocked ? "btn blocked" : "btn primary";
+    qbtn.textContent = blocked
+      ? "차단 " + res.count.block + "건 — 수정 전에는 큐에 넣을 수 없습니다"
+      : "이 초안을 발행 큐로 보내기";
+    $("btnFix").hidden = !blocked;
+    $("queueState").textContent = blocked ? "S5 이동 차단" : "공정판 S4 · 검수 통과";
+    $("queueState").className = blocked ? "tag block" : "tag ok";
+    $("makeRun").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function renderCheck(res) {
+    var v = $("checkSummary");
+    var verdict = res.count.block
+      ? '<span class="verdict block">차단 ' + res.count.block + "건 — 발행 불가</span>"
+      : '<span class="verdict pass">발행 가능 — 사람 확인 ' + res.count.warn + "건</span>";
+    v.innerHTML = verdict +
+      '<span class="tag ok">통과 ' + res.count.pass + "</span>" +
+      '<span class="tag warn">경고 ' + res.count.warn + "</span>" +
+      '<span class="tag block">차단 ' + res.count.block + "</span>";
+
+    var body = res.rows.map(function (r) {
+      var st = r.status === "pass"
+        ? '<span class="tag ok">통과</span>'
+        : (r.status === "warn" ? '<span class="tag warn">경고</span>' : '<span class="tag block">차단</span>');
+      var sev = r.sev === "block" ? '<span class="tag block">차단</span>' : '<span class="tag warn">경고</span>';
+      return "<tr>" +
+        '<td><span class="code">' + esc(r.code) + "</span></td>" +
+        "<td>" + sev + "</td>" +
+        '<td class="law">' + esc(r.what) + "</td>" +
+        '<td class="law">' + esc(r.law) + "</td>" +
+        "<td>" + st + '<div class="law">' + esc(r.note) + "</div></td>" +
+        '<td class="law">' + esc(r.fix || "수정 필요") + "</td>" +
+        "</tr>";
+    }).join("");
+    $("checkBody").innerHTML = body;
+
+    $("checkHint").innerHTML = res.count.block
+      ? "차단 룰이 남아 있으면 <b>S5·발행 큐에 넣을 수 없습니다</b>(로컬 본체는 409로 막고 사유를 남깁니다). [제안 문구로 자동 수정]을 누르면 제목·문구를 바꿔 다시 검수합니다."
+      : "차단 0건입니다. 경고는 사람이 한 번 보고 판단하는 항목입니다(예: 가성비 → 기준 병기).";
+  }
+
+  function copyText(text, msg) {
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      toast(ok ? msg : "복사가 막혔습니다 — 본문을 길게 눌러 선택해 복사하세요.");
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(msg); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  $("btnCompose").addEventListener("click", runCompose);
+
+  $("btnFix").addEventListener("click", function () {
+    if (!lastResult) { return; }
+    var c = ctxNow();
+    var changed = false;
+    lastResult.res.rows.forEach(function (r) {
+      if (r.status !== "block" || !r.fix) { return; }
+      if (r.code === "K-최저가") {
+        $("fTitle").value = $("fTitle").value.replace(/최저가|최저\s*가격|가장\s*싸/g, "가격 비교");
+        $("fProduct").value = $("fProduct").value.replace(/최저가|최저\s*가격|가장\s*싸/g, "가격 비교");
+        changed = true;
+      }
+    });
+    if (!changed) {
+      toast("자동 수정이 어려운 차단 항목입니다 — 문구를 직접 고쳐 주세요.");
+      return;
+    }
+    toast("제안 문구로 고친 뒤 다시 검수합니다.");
+    setTimeout(runCompose, 260);
+  });
+
+  /* ------------------------------------------------------------------ *
+   * 7. 공정판 데이터
+   * ------------------------------------------------------------------ */
+  var STAGES = ["S0 씨앗", "S1 벤치마킹", "S2 포맷 확정", "S3 제작", "S4 검수", "S5 예약·발행", "S6 성과·정산"];
+
+  var CARDS = [
+    { id: "e10", ep: "E10", brand: "kkultem", stage: 0, title: "충전식 손난로 3종 비교",
+      lines: ["시드 등록 · 제목만 있는 상태", "22,900~39,800원 3종 후보"], tags: [] },
+    { id: "cand", ep: "—", brand: "kkultem", stage: 0, title: "차기 후보 5종",
+      lines: ["텀블러 · 센서 쓰레기통 · 소스통", "온수매트 · 차량 성에 제거"], tags: [] },
+    { id: "rbn36", ep: "RBN", brand: "radiant-biotite", stage: 1, title: "블로그 3개월 36편 — 포맷 수집",
+      lines: ["상위 노출 글의 구조·검색 경로 수집", "12/36편 매핑 완료"], tags: [{ t: "벤치마킹", k: "info" }] },
+    { id: "rbn4w", ep: "RBN", brand: "radiant-biotite", stage: 2, title: "12월 4주 블로그 2편 — 포맷 확정",
+      lines: ["경험담 + 문헌 고지 구조", "광물 등록번호 표기 규칙 적용"], tags: [] },
+
+    { id: "e02", ep: "E02", brand: "kkultem", stage: 3, title: "발열조끼 (USB·보조배터리형)",
+      lines: ["8만~19만원대 · 12/18 편성", "12종 자료 완성", "후보 A 59,500원 / B 66,800원 — 확정 필요"],
+      tags: [{ t: "자료 12종", k: "ok" }, { t: "후보 확정 대기", k: "warn" }] },
+    { id: "e03", ep: "E03", brand: "kkultem", stage: 3, title: "수동 밀크포머 (펌핑식)",
+      lines: ["9,900원 · 12/22 편성", "12종 자료 완성"], tags: [{ t: "자료 12종", k: "ok" }] },
+    { id: "e04", ep: "E04", brand: "kkultem", stage: 3, title: "피하 6단 서랍장 (마켓비)",
+      lines: ["47,160원 · 12/25 편성", "12종 자료 완성"], tags: [{ t: "자료 12종", k: "ok" }] },
+    { id: "e05", ep: "E05", brand: "kkultem", stage: 3, title: "문풍지 + 단열필름 세트",
+      lines: ["1만~2만원대 · 12/29 편성", "12종 자료 완성"], tags: [{ t: "자료 12종", k: "ok" }] },
+    { id: "e06", ep: "E06", brand: "kkultem", stage: 3, title: "2027 다이어리 + 습관 트래커",
+      lines: ["1만~2만원대 · 1/1 편성", "12종 자료 완성"], tags: [{ t: "자료 12종", k: "ok" }] },
+    { id: "e07", ep: "E07", brand: "kkultem", stage: 3, title: "극세사 차렵이불 SS",
+      lines: ["29,900~59,900원 · 1/5 편성", "12종 자료 완성"], tags: [{ t: "자료 12종", k: "ok" }] },
+    { id: "e08", ep: "E08", brand: "kkultem", stage: 3, title: "무선 미니 가습기 (통세척)",
+      lines: ["14,900~39,000원 · 1/8 편성", "12종 자료 완성"], tags: [{ t: "자료 12종", k: "ok" }] },
+    { id: "e09", ep: "E09", brand: "kkultem", stage: 3, title: "목·어깨 온열 마사지기",
+      lines: ["95,000~143,000원 · 1/12 편성", "12종 자료 완성"], tags: [{ t: "자료 12종", k: "ok" }] },
+    { id: "rbnpowder", ep: "RBN", brand: "radiant-biotite", stage: 3, title: "흑운모 파우더 쇼츠 8선",
+      lines: ["아이디어 8개 · 대본 초안 작성", "의료법 룰 6건 적용 대상"], tags: [{ t: "대본 완성", k: "ok" }] },
+
+    { id: "mel", ep: "공구", brand: "kkultem", stage: 4, title: "멜리데이 굿나잇 공구",
+      lines: ["1개월분 30포 · 공구가 확정", "블로그 3,607자 · 숏폼 대본 2편", "공구 링크 4곳·기간 미확정"],
+      tags: [{ t: "차단", k: "block" }], blocked: true,
+      reason: "공구 링크·기간이 확정되지 않아 자리표시자 룰에 걸립니다. S5로 넘길 수 없습니다." },
+    { id: "rbnchk", ep: "RBN", brand: "radiant-biotite", stage: 4, title: "블로그 2편 — 검수 대기",
+      lines: ["의료법·약사법 룰 6건 적용", "사실 확인 2건 반영 완료"], tags: [{ t: "검수 중", k: "warn" }] },
+
+    { id: "e01", ep: "E01", brand: "kkultem", stage: 5, title: "캔들워머 — 5채널 라이브",
+      lines: ["MANTIC KS2049T · 21,680원 (12/14 기준)", "유튜브 179 · 틱톡 96 · 스레드 5", "블로그 12/15 19:00 예정 · 클립 실사컷 대기"],
+      tags: [{ t: "검수 통과", k: "ok" }, { t: "발행 5/7", k: "ok" }], checked: true },
+
+    { id: "e01perf", ep: "E01", brand: "kkultem", stage: 6, title: "24시간 성과 스냅샷",
+      lines: ["조회 합계 280 (게시 약 7시간 시점)", "판정: 1,000 미만 → 다음 편 훅 교체", "수익 반영: 정산 대기"],
+      tags: [{ t: "성과 기록", k: "info" }], metric: true }
+  ];
+
+  var brandFilter = "all";
+
+  function cardHTML(card) {
+    var cls = "kcard" + (card.brand === "radiant-biotite" ? " rbn" : "") + (card.blocked ? " blocked" : "") + (card.metric ? " metric" : "");
+    var tags = (card.tags || []).map(function (t) { return '<span class="tag ' + (t.k || "") + '">' + esc(t.t) + "</span>"; }).join("");
+    var lines = (card.lines || []).map(function (l) { return '<div class="ln">' + esc(l) + "</div>"; }).join("");
+    var mv = card.metric ? "" :
+      '<div class="mv">' +
+      '<button data-move="' + card.id + '" data-dir="-1" aria-label="이전 단계">←</button>' +
+      '<button data-move="' + card.id + '" data-dir="1" aria-label="다음 단계">→</button>' +
+      "</div>";
+    return '<div class="' + cls + '" data-card="' + card.id + '" draggable="' + (card.metric ? "false" : "true") + '">' +
+      '<div class="ep">' + esc(card.ep) + " · " + esc(BRANDS[card.brand].label) + "</div>" +
+      '<div class="tt">' + esc(card.title) + "</div>" + lines +
+      (tags ? '<div class="tg">' + tags + "</div>" : "") + mv + "</div>";
+  }
+
+  function renderBoard() {
+    var html = "";
+    STAGES.forEach(function (name, st) {
+      var list = CARDS.filter(function (c) {
+        return c.stage === st && (brandFilter === "all" || c.brand === brandFilter);
+      });
+      html += '<div class="col" data-stage="' + st + '">' +
+        '<div class="col-head"><span class="st">' + esc(name.split(" ")[0]) + '</span><span class="nm">' + esc(name.split(" ").slice(1).join(" ")) + "</span>" +
+        '<span class="cnt">' + list.length + "</span></div>" +
+        (list.length ? list.map(cardHTML).join("") : '<div class="empty" style="font-size:11px">비어 있음</div>') +
+        "</div>";
+    });
+    $("board").innerHTML = html;
+    bindBoard();
+  }
+
+  function moveCard(id, dir) {
+    var card = null;
+    CARDS.forEach(function (c) { if (c.id === id) { card = c; } });
+    if (!card || card.metric) { return; }
+    var target = card.stage + dir;
+    if (target < 0 || target > 6) { return; }
+    if (card.blocked && target === 5) {
+      var bel = document.querySelector('[data-card="' + id + '"]');
+      if (bel) { bel.classList.add("shake"); setTimeout(function () { bel.classList.remove("shake"); }, 420); }
+      toast("차단 — " + card.reason, 3800);
+      return;
+    }
+    if (target === 5 && !card.checked && !card.metric) {
+      var el = document.querySelector('[data-card="' + id + '"]');
+      if (el) { el.classList.add("shake"); setTimeout(function () { el.classList.remove("shake"); }, 420); }
+      toast("S5 가드 — 검수 통과 리포트가 없습니다. S4 검수를 먼저 통과시켜야 합니다(409).", 3800);
+      return;
+    }
+    card.stage = target;
+    renderBoard();
+    toast(card.ep + " 카드 → " + STAGES[target]);
+  }
+
+  function bindBoard() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-move]"), function (b) {
+      b.addEventListener("click", function (e) {
+        e.stopPropagation();
+        moveCard(b.getAttribute("data-move"), parseInt(b.getAttribute("data-dir"), 10));
+      });
+    }); 
+    Array.prototype.forEach.call(document.querySelectorAll(".kcard[draggable=true]"), function (el) {
+      el.addEventListener("dragstart", function (e) {
+        e.dataTransfer.setData("text/plain", el.getAttribute("data-card"));
+        e.dataTransfer.effectAllowed = "move";
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".col"), function (col) {
+      col.addEventListener("dragover", function (e) { e.preventDefault(); col.classList.add("over"); });
+      col.addEventListener("dragleave", function () { col.classList.remove("over"); });
+      col.addEventListener("drop", function (e) {
+        e.preventDefault();
+        col.classList.remove("over");
+        var id = e.dataTransfer.getData("text/plain");
+        var st = parseInt(col.getAttribute("data-stage"), 10);
+        var card = null;
+        CARDS.forEach(function (c) { if (c.id === id) { card = c; } });
+        if (!card || card.metric || card.stage === st) { return; }
+        var dir = st > card.stage ? 1 : -1;
+        var steps = Math.abs(st - card.stage);
+        for (var i = 0; i < steps; i++) { moveCard(id, dir); }
+      });
+    });
+  }
+
+  Array.prototype.forEach.call($("brandFilter").querySelectorAll(".chip"), function (ch) {
+    ch.addEventListener("click", function () {
+      brandFilter = ch.getAttribute("data-brand");
+      Array.prototype.forEach.call($("brandFilter").querySelectorAll(".chip"), function (x) { x.setAttribute("aria-pressed", "false"); });
+      ch.setAttribute("aria-pressed", "true");
+      renderBoard();
+    });
+  });
+
+  /* ------------------------------------------------------------------ *
+   * 8. 발행 큐 데이터
+   * ------------------------------------------------------------------ */
+  var STATUS = {
+    wait: { label: "대기", cls: "" },
+    run: { label: "진행", cls: "info" },
+    done: { label: "완료", cls: "ok" },
+    need: { label: "확인필요", cls: "warn" },
+    fail: { label: "실패", cls: "block" }
+  };
+
+  var JOBS = [
+    { ep: "E01", brand: "kkultem", ch: "네이버 블로그", st: "wait", when: "12/15 19:00 예정", note: "임시저장까지만 자동 · 발행은 사람" },
+    { ep: "E01", brand: "kkultem", ch: "네이버 클립", st: "need", when: "12/15", note: "실사 1컷 확보 필요 — 게시 보류" },
+    { ep: "E01", brand: "kkultem", ch: "유튜브 쇼츠", st: "done", when: "12/14 게시", note: "조회 179 · 고정댓글 확인" },
+    { ep: "E01", brand: "kkultem", ch: "인스타 릴스", st: "done", when: "12/14 게시", note: "AI 라벨·고지 1줄 확인" },
+    { ep: "E01", brand: "kkultem", ch: "틱톡", st: "done", when: "12/14 게시", note: "조회 96 · 첫 댓글 0건(보완)" },
+    { ep: "E01", brand: "kkultem", ch: "스레드·페이스북", st: "done", when: "12/14 게시", note: "조회 5 · 답글 고정 권장" },
+    { ep: "E01", brand: "kkultem", ch: "인포크링크", st: "need", when: "12/14 게시", note: "게시됨 · 카드 설명·기준일·커넥트 고지 보완" },
+
+    { ep: "E02", brand: "kkultem", ch: "7채널 편성", st: "wait", when: "12/18 19:00 예정", note: "후보 확정 후 초안 확정" },
+    { ep: "E03", brand: "kkultem", ch: "7채널 편성", st: "wait", when: "12/22 19:00 예정", note: "자료 12종 완성" },
+    { ep: "E04", brand: "kkultem", ch: "7채널 편성", st: "wait", when: "12/25 19:00 예정", note: "자료 12종 완성" },
+    { ep: "E05", brand: "kkultem", ch: "7채널 편성", st: "wait", when: "12/29 19:00 예정", note: "자료 12종 완성" },
+    { ep: "E06", brand: "kkultem", ch: "7채널 편성", st: "wait", when: "1/1 19:00 예정", note: "자료 12종 완성" },
+    { ep: "E07", brand: "kkultem", ch: "7채널 편성", st: "wait", when: "1/5 19:00 예정", note: "자료 12종 완성" },
+    { ep: "E08", brand: "kkultem", ch: "7채널 편성", st: "wait", when: "1/8 19:00 예정", note: "자료 12종 완성" },
+    { ep: "E09", brand: "kkultem", ch: "7채널 편성", st: "wait", when: "1/12 19:00 예정", note: "자료 12종 완성" },
+
+    { ep: "공구", brand: "kkultem", ch: "네이버 블로그", st: "wait", when: "기간 확정 후", note: "멜리데이 · 공구 링크 4곳 확정 대기" },
+    { ep: "공구", brand: "kkultem", ch: "숏폼 2편", st: "wait", when: "기간 확정 후", note: "멜리데이 · 대본 완성" },
+    { ep: "공구", brand: "kkultem", ch: "인포크링크", st: "need", when: "—", note: "멜리데이 · 공구 링크 확정 후 등록" },
+
+    { ep: "RBN", brand: "radiant-biotite", ch: "네이버 블로그", st: "wait", when: "12월 4주", note: "레디안 · 의료법 룰 6건 검수 후" },
+    { ep: "RBN", brand: "radiant-biotite", ch: "블로거", st: "wait", when: "12월 4주", note: "레디안 · 초안 저장 전용" }
+  ];
+
+  var queueFilter = "all";
+
+  function renderQueue() {
+    var cnt = { wait: 0, run: 0, done: 0, need: 0 };
+    JOBS.forEach(function (j) { if (cnt[j.st] != null) { cnt[j.st]++; } });
+    $("queueKpis").innerHTML =
+      '<div class="kpi"><div class="k">대기</div><div class="v">' + cnt.wait + "</div><div class=\"s\">예약·편성 잡</div></div>" +
+      '<div class="kpi"><div class="k">완료</div><div class="v">' + cnt.done + "</div><div class=\"s\">게시 URL·ID 확인분</div></div>" +
+      '<div class="kpi"><div class="k">확인필요</div><div class="v">' + cnt.need + "</div><div class=\"s\">사람이 판단할 항목</div></div>" +
+      '<div class="kpi"><div class="k">전체</div><div class="v">' + JOBS.length + "</div><div class=\"s\">큐 등록 건수</div></div>";
+
+    var rows = JOBS.filter(function (j) { return queueFilter === "all" || j.st === queueFilter; });
+    $("queueBody").innerHTML = rows.map(function (j) {
+      var s = STATUS[j.st];
+      return "<tr>" +
+        '<td><b>' + esc(j.ep) + "</b><div class=\"law\">" + esc(BRANDS[j.brand].label) + "</div></td>" +
+        "<td>" + esc(j.ch) + "</td>" +
+        '<td><span class="tag ' + s.cls + '">' + s.label + "</span></td>" +
+        '<td class="law">' + esc(j.when) + "</td>" +
+        '<td class="law">' + esc(j.note) + "</td>" +
+        "</tr>";
+    }).join("") || '<tr><td colspan="5" class="law">해당 상태의 작업이 없습니다.</td></tr>';
+  }
+
+  Array.prototype.forEach.call($("queueFilter").querySelectorAll(".chip"), function (ch) {
+    ch.addEventListener("click", function () {
+      queueFilter = ch.getAttribute("data-st");
+      Array.prototype.forEach.call($("queueFilter").querySelectorAll(".chip"), function (x) { x.setAttribute("aria-pressed", "false"); });
+      ch.setAttribute("aria-pressed", "true");
+      renderQueue();
+    });
+  });
+
+  /* ------------------------------------------------------------------ *
+   * 9. 검수룰 표 · 고지문
+   * ------------------------------------------------------------------ */
+  function renderRules() {
+    var groups = [
+      { brand: "kkultem", label: "꿀템발견소" },
+      { brand: "radiant-biotite", label: "레디안흑운모" },
+      { brand: "pet-town", label: "펫타운" },
+      { brand: "byeongcheon-sundae-jinju", label: "병천 청년순대" },
+      { brand: null, label: "공통" }
+    ];
+    var order = [
+      "R-의료법-치료", "R-의료법-효능", "R-의료법-보장", "R-약사법-한약재", "R-비료법", "R-혼동-백운모",
+      "K-최저가", "K-1위", "K-완벽", "K-추천보증", "K-가성비",
+      "P-가맹", "P-진료", "B-최고",
+      "C-자리표시자", "C-개인번호", "C-AI라벨", "C-가격기준일", "C-유튜브BGM"
+    ];
+    var EXTRA = {
+      "C-개인번호": { code: "C-개인번호", sev: "block", what: "대외 등록 번호 외 휴대폰 번호", fix: "대외 번호로 자동 치환", law: "2026-12-14 번호 통일 확정" }
+    };
+    var html = "";
+    groups.forEach(function (g) {
+      var list = order.filter(function (code) {
+        if (g.brand === null && EXTRA[code]) { return true; }
+        return RULES.some(function (r) { return r.code === code && r.brand === g.brand; });
+      });
+      if (!list.length) { return; }
+      html += '<tr><td colspan="5" style="background:#11151d"><b style="color:#e8c67f">' + esc(g.label) + "</b> <span class=\"law\">" + list.length + "건</span></td></tr>";
+      list.forEach(function (code) {
+        var r = RULES.filter(function (x) { return x.code === code && x.brand === g.brand; })[0] || EXTRA[code];
+        if (!r) { return; }
+        var sev = r.sev === "block" ? '<span class="tag block">차단</span>' : '<span class="tag warn">경고</span>';
+        html += "<tr>" +
+          '<td><span class="code">' + esc(r.code) + "</span></td>" +
+          "<td>" + sev + "</td>" +
+          '<td class="law">' + esc(r.what) + "</td>" +
+          '<td class="law">' + esc(r.fix || "수정 필요") + "</td>" +
+          '<td class="law">' + esc(r.law) + "</td>" +
+          "</tr>";
+      });
+    });
+    $("rulesBody").innerHTML = html;
+  }
+
+  function renderDisclosures() {
+    var list = [
+      ["블로그", "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."],
+      ["영상", "이 콘텐츠는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."],
+      ["쇼핑 커넥트", "이 콘텐츠는 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 받을 수 있습니다."],
+      ["AI 표시", "이 영상에는 AI로 생성한 이미지·장면이 포함되어 있습니다."],
+      ["유튜브 쇼핑", "유튜브 쇼핑 상품 태그(G마켓)로 수수료를 받을 수 있습니다."],
+      ["인포크", "인포크링크를 통해 구매 시 수수료를 받을 수 있습니다."]
+    ];
+    $("disclosureList").innerHTML = list.map(function (x) {
+      return "<li><b>" + esc(x[0]) + "</b> — " + esc(x[1]) + "</li>";
+    }).join("");
+  }
+
+  /* ------------------------------------------------------------------ *
+   * 10. 큐로 보내기
+   * ------------------------------------------------------------------ */
+  $("btnToQueue").addEventListener("click", function () {
+    if (!lastResult) { return; }
+    var c = lastResult.c;
+    var chans = lastResult.drafts;
+    chans.forEach(function (d) {
+      JOBS.unshift({
+        ep: "NEW", brand: c.brand, ch: d.label, st: "wait",
+        when: "방금 등록", note: "초안 검수 통과 · 예약 대기"
+      });
+    });
+    CARDS.push({
+      id: "new_" + Date.now(), ep: "NEW", brand: c.brand, stage: 4,
+      title: c.title + " — 새 초안", lines: [c.product, c.priceLine, "채널 " + chans.length + "개 · 검수 통과"],
+      tags: [{ t: "검수 통과", k: "ok" }], checked: true
+    });
+    renderQueue();
+    renderBoard();
+    showTab("queue");
+    toast("발행 큐에 " + chans.length + "건 등록 · 공정판 S4에 카드가 추가됐습니다");
+  });
+
+  /* ------------------------------------------------------------------ *
+   * 11. 초기 렌더
+   * ------------------------------------------------------------------ */
+  renderBench("캔들워머");
+  renderBoard();
+  renderQueue();
+  renderRules();
+  renderDisclosures();
+})();
+</script>
+</body>
+</html>
